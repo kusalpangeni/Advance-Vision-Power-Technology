@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Vision Power Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#0f172a;color:#e5e7eb;scroll-behavior:smooth;overflow-x:hidden}
+
+/* HEADER + NAV COMBINED */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background: rgba(2,6,23,0.7);
+  backdrop-filter: blur(10px);
+  padding:20px 10px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header h1{
+  font-size:2.2rem;
+  background: linear-gradient(90deg,#38bdf8,#22c55e);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+header p{
+  color:#cbd5f5;
+  margin-top:5px;
+  font-size:0.95rem;
+  opacity:0.9;
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-top:15px;
+}
+
+nav a{
+  position:relative;
+  color:#cbd5f5;
+  text-decoration:none;
+  font-size:1rem;
+  transition:0.3s;
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  left:0;
+  bottom:-5px;
+  background:linear-gradient(90deg,#38bdf8,#22c55e);
+  transition:0.3s;
+}
+
+nav a:hover{color:#38bdf8}
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hero-content{
+  z-index:1;
+  color:white;
+  animation:fadeIn 1.5s ease forwards;
+  backdrop-filter: blur(12px);
+  background: rgba(2,6,23,0.5);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+.hero h2{
+  font-size:3.2rem;
+  margin-bottom:15px;
+  background: linear-gradient(90deg,#38bdf8,#22c55e);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:slideUp 1s ease;
+}
+
+.hero p{
+  font-size:1.3rem;
+  margin-top:10px;
+  color:#cbd5f5;
+  animation:fadeIn 2s ease;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  background: linear-gradient(90deg,#38bdf8,#22c55e);
+  color:#020617;
+  padding:14px 30px;
+  border-radius:40px;
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:1px;
+  transition:0.4s;
+  box-shadow:0 5px 20px rgba(56,189,248,0.4);
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 10px 30px rgba(34,197,94,0.6);
+  color:white;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(40px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.bg-video{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(0.4)}
+.hero-overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+  z-index:0;
+}
+
+/* SECTION */
+.section{padding:60px 20px;max-width:1200px;margin:auto}
+.section-title{text-align:center;font-size:2rem;margin-bottom:30px;color:#38bdf8}
+
+/* INFO BOX - FIXED GLOW EFFECT */
+.info-box{
+  background:#020617;
+  padding:40px;
+  border-radius:20px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: 0.4s ease;
+  line-height: 1.8;
+}
+
+.info-box:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.info-box p {
+  color: #cbd5f5;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+/* CARDS */
+.card{
+  background:#020617;
+  border-radius:15px;
+  overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor:pointer;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3), 0 0 50px rgba(34, 197, 94, 0.1);
+  border-color: #38bdf8;
+}
+
+.card img{width:100%;height:180px;object-fit:cover;transition:0.4s}
+.card h3{padding:15px;color:#38bdf8}
+.card p{padding:0 15px 15px;color:#9ca3af;font-size:0.95rem}
+
+/* SERVICE PAGE */
+.service-page{
+  position:fixed;top:0;left:100%;
+  width:100%;height:100%;
+  background:#020617;
+  transition:0.5s;
+  padding:80px 30px 30px 30px;
+  overflow:auto;
+  z-index:9999;
+  opacity:0;
+}
+.service-page.show{left:0;opacity:1}
+.back-btn {position: absolute;top: 20px;left: 20px;z-index: 10000}
+
+.service-container{
+  display:flex;
+  gap:40px;
+  max-width:1100px;
+  margin:auto;
+  align-items:center;
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.5s;
+}
+.service-container.show{opacity:1;transform:translateY(0)}
+
+.service-image img{
+  width:450px;
+  border-radius:15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.service-content h1{color:#38bdf8;margin-bottom:15px;font-size:2.5rem}
+.service-content p{color:#cbd5f5;line-height:1.7;font-size:1.1rem}
+
+/* INPUTS */
+input, textarea {
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #1e293b;
+  color: white;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: 0.3s;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+/* MAP */
+.map iframe{width:100%;height:350px;border-radius:15px;margin-top:20px;border: none}
+
+/* CONTACT US */
+.contact-info{
+  background:#020617;
+  padding:40px 20px;
+  border-radius:15px;
+  max-width:800px;
+  margin:40px auto;
+  text-align:center;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.contact-info h2{color:#38bdf8;margin-bottom:20px}
+.contact-info p{color:#cbd5f5;margin:8px 0;font-size:1rem}
+
+/* MOBILE */
+@media(max-width:800px){
+.service-container{flex-direction:column;text-align:center}
+.service-image img{width:100%}
+.hero h2{font-size:2rem}
+.hero p{font-size:1rem}
+.service-content h1{font-size:1.8rem}
+.info-box{padding:20px}
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* WHATSAPP BUTTON */
+#whatsappBtn{
+  position:fixed;bottom:30px;right:30px;background:#25D366;color:white;border:none;
+  border-radius:50%;width:60px;height:60px;cursor:pointer;font-size:30px;display:flex;
+  align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:1000;transition:0.3s;
+}
+#whatsappBtn:hover{transform:scale(1.1)}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Advance Vision Power Technology</h1>
+<p>Industrial Maintenance & Power Solutions</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Services</a>
+<a href="#quote">Get Quote</a>
+<a href="#contact">Contact Us</a>
+</nav>
+
+<section class="hero">
+<video autoplay muted loop playsinline class="bg-video">
+<source src="https://media.istockphoto.com/id/2156609320/video/engineer-using-tablet-to-inspect-electrical-components-in-industrial-automation-system.mp4?s=mp4-640x640-is&k=20&c=iMAWyN6stG8Zr3bdtvw3iPgeq1ZKYHDOnPotfzM4AHk=" type="video/mp4">
+</video>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h2>Complete Power & Maintenance Solutions</h2>
+<p>Gearboxes • Motors • Rewinding • Electrical & Industrial Services</p>
+<a href="#services" class="btn">Explore Services</a>
+</div>
+</section>
+
+<section class="section" id="about">
+  <h2 class="section-title">About Us</h2>
+  <div class="info-box">
+    <p><strong>Advance Vision Power Technology</strong> is a leading provider of industrial maintenance and power solutions in the UAE. With years of technical expertise, we specialize in high-precision engineering services tailored for industrial and commercial sectors.</p>
+    <p>Our commitment to excellence drives us to deliver reliable repairs for gearboxes, expert motor rewinding, and comprehensive electrical control panel services. We pride ourselves on reducing downtime and maximizing the efficiency of your operations through dedicated craftsmanship and advanced diagnostic solutions.</p>
+    <p>Whether it’s preventive maintenance or urgent technical support, our team ensures your systems run at peak performance, 24/7.</p>
+  </div>
+</section>
+
+<section class="section" id="services">
+<h2 class="section-title">Our Services</h2>
+<div class="grid">
+<div class="card" onclick="openService('gearbox')"><img src="https://protoneautocare.com/wp-content/uploads/2025/05/Gearbox-Repair-in-dubai-.webp"><h3>Gearbox Repair</h3><p>Fast and reliable gearbox repair solutions.</p></div>
+<div class="card" onclick="openService('rewinding')"><img src="https://ptsgcc.com/images/electric-motor.jpg"><h3>Motor Rewinding</h3><p>Quality rewinding for optimal performance.</p></div>
+<div class="card" onclick="openService('motor')"><img src="https://universalrewind.com/wp-content/uploads/2023/08/motor-repair-in-edmonton-jpg.webp"><h3>Motor Repair</h3><p>Efficient and durable motor repair services.</p></div>
+<div class="card" onclick="openService('electrical')"><img src="https://allwiresarasota.com/wp-content/uploads/2020/04/Panels-1024x607.jpg"><h3>Control Panel Services</h3><p>Safe and professional electrical panel solutions.</p></div>
+<div class="card" onclick="openService('maintenance')"><img src="https://msl-ltd.co.uk/wp-content/uploads/2017/08/preventative-maintenance-image.jpg"><h3>Preventive Maintenance</h3><p>Regular maintenance to avoid downtime.</p></div>
+<div class="card" onclick="openService('consulting')"><img src="https://dynamicassets.hitachienergy.com/adobe/assets/urn:aaid:aem:b73e11eb-cdf2-428d-86d2-aec273b5cc29/as/power-consulting-shutterstock-1916738126-2-copy.jpg?width=1440&height=810&smartcrop=16-9"><h3>Power Consulting</h3><p>Expert guidance for efficient power systems.</p></div>
+<div class="card" onclick="openService('pump')"><img src="https://elitepumps.net/wp-content/uploads/2024/07/6-24-Elite-Pumps.jpg"><h3>Pump Repair</h3><p>Reliable repair and maintenance of industrial pumps.</p></div>
+</div>
+</section>
+
+<div id="servicePage" class="service-page">
+<button class="btn back-btn" onclick="closeService()">← Back to Services</button>
+<div class="service-container" id="serviceContainer">
+<div class="service-image"><img id="serviceImg" alt="Service Image"></div>
+<div class="service-content"><h1 id="serviceTitle"></h1><p id="serviceText"></p></div>
+</div>
+</div>
+
+<section class="section" id="quote">
+<h2 class="section-title">Get a Quotation</h2>
+<div class="info-box">
+<form id="quoteForm">
+<input type="text" id="custName" placeholder="Your Name" required>
+<input type="email" id="custEmail" placeholder="Your Email" required>
+<input type="text" id="custService" placeholder="Service Needed (e.g. Gearbox Repair)" required>
+<textarea id="custMessage" placeholder="Describe your requirement in detail..." rows="4"></textarea>
+<button type="button" class="btn" style="width: 100%;" onclick="triggerEmail()">Submit Request</button>
+</form>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Our Location</h2>
+<div class="map">
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14434.969185010996!2d55.4468035!3d25.3155895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f356f97cedb%3A0xc11ef0892016a6a6!2sAdvance%20Vision%20Power%20Technology!5e0!3m2!1sen!2sae!4v1711200000000!5m2!1sen!2sae" 
+  width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="contact-info">
+<h2>Contact Us</h2>
+<p>Email: <a href="mailto:avemfortech@gmail.com" style="color:#38bdf8;">avemfortech@gmail.com</a></p>
+<p>Phone: <a href="tel:+971544847171" style="color:#38bdf8;">+971544847171</a></p>
+<p>Phone: <a href="tel:+971522180853" style="color:#38bdf8;">+971522180853</a></p>
+<p>Address: Industrial Area 13, Sharjah, UAE</p>
+<p>WhatsApp: <a href="https://wa.me/971522180853" target="_blank" style="color:#38bdf8;">Chat with us</a></p>
+</div>
+</section>
+
+<button id="whatsappBtn" onclick="window.open('https://wa.me/971522180853','_blank')">📱</button>
+
+<script>
+function triggerEmail() {
+    const targetEmail = "avemfortech@gmail.com";
+    const name = document.getElementById('custName').value;
+    const email = document.getElementById('custEmail').value;
+    const subject = document.getElementById('custService').value;
+    const message = document.getElementById('custMessage').value;
+    if(!name || !email || !subject) {
+        alert("Please fill in your Name, Email, and Service Type.");
+        return;
+    }
+    const body = `Hello, I am ${name}.%0D%0A%0D%0AMy Email: ${email}%0D%0A%0D%0ARequirement:%0D%0A${message}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${targetEmail}&su=${encodeURIComponent(subject)}&body=${body}`;
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        window.location.href = mailtoUrl;
+    } else {
+        window.open(gmailUrl, '_blank');
+    }
+}
+
+function openService(type){
+const page=document.getElementById("servicePage");
+const title=document.getElementById("serviceTitle");
+const text=document.getElementById("serviceText");
+const img=document.getElementById("serviceImg");
+const container=document.getElementById("serviceContainer");
+container.classList.remove('show');
+if(type==="gearbox"){
+title.innerText="Gearbox Repair";
+img.src="https://autogarage.ae/wp-content/uploads/Gearbox-Oil-Leak-Repair.jpg";
+text.innerText="We provide expert gearbox repair services ensuring durability, performance, and reliability.";
+}
+if(type==="rewinding"){
+title.innerText="Motor Rewinding";
+img.src="https://www.gibbonsgroup.co.uk/wp-content/uploads/2023/03/Rewinds_v6-Insta-14-02-23.jpg";
+text.innerText="Professional motor rewinding using advanced techniques for long-lasting performance.";
+}
+if(type==="motor"){
+title.innerText="Motor Repair";
+img.src="https://www.ghaimagroup.com/imgs/Our%20Electric%20Motor%20Repair%20Services%20Include2.jpg";
+text.innerText="Reliable motor repair services to ensure smooth and efficient operation.";
+}
+if(type==="electrical"){
+title.innerText="Control Panel Services";
+img.src="https://5.imimg.com/data5/SELLER/Default/2023/8/333341514/SK/ZH/CA/44391413/electrical-control-panel-service.jpg";
+text.innerText="Safe and professional electrical panel solutions including installation and maintenance.";
+}
+if(type==="maintenance"){
+title.innerText="Preventive Maintenance";
+img.src="https://s3.fabrico.io/uploads/BLOG_LIST_IMAGE.jpg";
+text.innerText="Scheduled maintenance services to prevent equipment downtime.";
+}
+if(type==="consulting"){
+title.innerText="Power Consulting";
+img.src="https://acclaimenergy.com/wp-content/uploads/2023/02/energy-consulting.jpeg";
+text.innerText="Expert guidance for efficient power systems and energy optimization.";
+}
+if(type==="pump"){
+title.innerText="Pump Repair";
+img.src="https://www.dxpe.com/wp-content/uploads/2025/07/pump-maintenance-and-repair-main.jpeg";
+text.innerText="We provide expert pump repair services ensuring high efficiency.";
+}
+page.classList.add('show');
+setTimeout(()=>{ container.classList.add('show'); },100);
+}
+
+function closeService(){
+document.getElementById("servicePage").classList.remove('show');
+document.getElementById("serviceContainer").classList.remove('show');
+}
+</script>
+
+</body>
+</html>
